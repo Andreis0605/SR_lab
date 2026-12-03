@@ -1,6 +1,6 @@
 import random
 import pandas as pd
-from recombee_api_client.api_client import RecombeeClient
+from recombee_api_client.api_client import RecombeeClient, Region
 from recombee_api_client.api_requests import (
     AddDetailView,
     Batch,
@@ -9,15 +9,15 @@ from recombee_api_client.api_requests import (
 from recombee_api_client.exceptions import APIException
 
 # Configurare credentiale Recombee
-DB_NAME = 'numele_bazei_tale_de_date'
-PRIVATE_TOKEN = 'tokenul_tau_privat'
-REGION = 'eu-west'
+DB_NAME = 'andrei-stan-test-org-prod'
+PRIVATE_TOKEN = '8Xa54pwaKkEIJ3Ah3o6TeNduJfUsNnjTETsv0QcJkCCAHjCIxTU0Oxm38xMOgtdU'
+REGION = Region.EU_WEST
 
 client = RecombeeClient(DB_NAME, PRIVATE_TOKEN, region=REGION)
 
 # Configurare dataset CSV (pentru a extrage ID-uri valide de item-uri)
-PATH_DATASET = 'dataset_ales.csv'
-COLOANA_ID = 'nume_coloana_id'  # Aceeasi coloana ID folosita la Lab 03
+PATH_DATASET = 'fashion_products.csv'
+COLOANA_ID = 'Product ID'  # Aceeasi coloana ID folosita la Lab 03
 
 # Configurare generator utilizatori si interactiuni
 NUMAR_UTILIZATORI = 20
